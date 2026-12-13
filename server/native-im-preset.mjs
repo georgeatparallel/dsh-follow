@@ -153,7 +153,7 @@ export async function registerNativeImPreset(ctx, definition, canChat) {
     // Shadow the registrations per agent: DSH can restore required providers
     // during both the assembly waterfall and the last refresh before admission.
     for (const name of ['working-directory:current', 'tool-exec-host:current', 'feishu:cli',
-      'timeline:state', 'timeline:maintenance']) {
+      'timeline:state', 'timeline:maintenance', 'subagent:identity']) {
       scope.systemPrompt.context({ name, order: 0, text: '', interpolate: false });
     }
     scope.systemPrompt.section({ name: presetId, order: 0, complete: true, interpolate: false,
