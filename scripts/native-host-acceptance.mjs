@@ -72,6 +72,7 @@ const requiredContextSources = [
   { name: 'feishu:cli', text: 'SYNTHETIC_PRIVATE_FEISHU_CLI_CONTEXT' },
   { name: 'tool-exec-host:current', text: 'SYNTHETIC_PRIVATE_TOOL_HOST_CONTEXT' },
   { name: 'subagent:identity', text: 'SYNTHETIC_PRIVATE_SUBAGENT_IDENTITY' },
+  { name: 'dsh-codex-subscription:ultra', text: 'SYNTHETIC_PRIVATE_CODEX_ULTRA_CONTEXT' },
 ];
 const requiredContextPlugin = resolve(dir, 'required-context-fixture.mjs');
 const requiredContextReady = resolve(dir, 'required-context-ready');
