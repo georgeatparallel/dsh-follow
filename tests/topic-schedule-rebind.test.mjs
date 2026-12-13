@@ -89,7 +89,7 @@ function fixture() {
     return { oldTopicId, newTopicId, plan };
   }
   return { add, removed, schedules, store, submitted,
-    setIdentity: () => { selected = { ...current, ownerOpenId: 'ou_new' }; },
+    setApplication: application => { selected = application; },
     onList: callback => { duringList = callback; },
   };
 }
@@ -121,6 +121,7 @@ test('同一应用和账号重新绑定后复用定时任务，保留新设置�
   }
   await schedules.catchUpMissed(now);
   await assert.rejects(schedules.trigger(recoverable.oldTopicId, { scope: oldScope }), /早于日报计划恢复时间/);
+  await assert.rejects(schedules.trigger(recoverable.newTopicId, { scope, scheduledFor: '2026-12-13T02:00:00Z' }), /早于日报计划恢复时间/);
   await assert.rejects(schedules.trigger(disabled.oldTopicId, { scope: oldScope }), /账号或目录已切换/);
   assert.deepEqual(submitted, []);
 
@@ -135,11 +136,37 @@ test('同一应用和账号重新绑定后复用定时任务，保留新设置�
 });
 
 test('飞书目录同步期间切换账号时保留所有旧计划', async () => {
-  const { add, schedules, onList, setIdentity, removed, store } = fixture();
+  const { add, schedules, onList, setApplication, removed, store } = fixture();
   const { oldTopicId, newTopicId } = add(1);
-  onList(setIdentity);
+  onList(() => setApplication({ ...current, ownerOpenId: 'ou_new' }));
   await assert.rejects(schedules.reconcileBindings(), /同步期间专题目录或账号已变化/);
   assert.equal(store.setting('topic-schedules')[oldScope + ':' + oldTopicId].enabled, true);
   assert.equal(store.setting('topic-schedules')[scope + ':' + newTopicId], undefined);
   assert.deepEqual(removed, []);
+});
+
+test('同一账号切回曾用绑定时再次接回计划', async t => {
+  t.mock.timers.enable({ apis: ['Date'], now });
+  const { add, removed, schedules, setApplication, store, submitted } = fixture();
+  const { oldTopicId, newTopicId, plan } = add(1);
+  await schedules.reconcileBindings();
+
+  const next = { ...current, profile: 'confirmed-again' };
+  const nextScope = topicScope(root, next);
+  setApplication(next);
+  await schedules.reconcileBindings();
+  let saved = store.setting('topic-schedules');
+  assert.equal(saved[scope + ':' + newTopicId].enabled, false);
+  assert.equal(Object.values(saved).find(item => item.scope === nextScope)?.record.id, plan.record.id);
+
+  setApplication(current);
+  await schedules.reconcileBindings();
+  saved = store.setting('topic-schedules');
+  assert.equal(saved[scope + ':' + newTopicId].enabled, true);
+  assert.equal(saved[scope + ':' + newTopicId].record.id, plan.record.id);
+  assert.deepEqual(removed, []);
+  t.mock.timers.setTime(Date.parse('2026-12-14T02:04:00Z'));
+  const task = await schedules.trigger(oldTopicId, { scope: oldScope });
+  assert.equal(task.topic.topicId, newTopicId);
+  assert.equal(submitted.length, 1);
 });

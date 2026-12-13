@@ -36,7 +36,7 @@ export class TopicSchedules {
   scope(){return topicScope(this.service.feishuSettings(),this.service.binding?.applicationSnapshot?.());}
   all(){return this.service.store.setting('topic-schedules')??{};}
   get(id){
-    const {bindingIdentity: _identity, topicReference: _reference, legacyTrigger: _trigger, ...p} =
+    const {bindingIdentity: _identity, topicReference: _reference, legacyTrigger: _trigger, retiredByRebind: _retired, ...p} =
       this.all()[this.scope()+':'+id]??{topicId:id,time:DEFAULT_TOPIC_DAILY_TIME,enabled:false};
     const storage=p.research?(topicStoragePlacement(this.service,id)??p.storage??{rootName:LEGACY_TOPIC_FOLDER,flat:false}):undefined;
     const {prompt: _legacyPrompt, ...research} = p.research ?? {};
@@ -186,16 +186,13 @@ export class TopicSchedules {
   }
   async trigger(id, {scope=this.scope(), scheduledFor} = {}) {
     const activeScope = this.scope();
+    const plans = this.all();
     if (scope !== activeScope) {
-      const migrated = Object.values(this.all()).find(plan => plan.scope === activeScope && plan.enabled &&
+      const migrated = Object.values(plans).find(plan => plan.scope === activeScope && plan.enabled &&
         plan.legacyTrigger?.scope === scope && plan.legacyTrigger.topicId === id);
       if (!migrated) throw new ServiceError(409, '专题日报绑定的账号或目录已切换');
       // The original host schedule still sends its original topic ID and scope.
-      // Its delayed callbacks must not submit an occurrence before migration.
       scheduledFor ??= previousScheduleRun({ ...migrated, kind: 'daily' });
-      if (new Date(scheduledFor).getTime() < Date.parse(migrated.activatedAt)) {
-        throw new ServiceError(409, '该定时时段早于日报计划恢复时间');
-      }
       scope = activeScope;
       id = migrated.topicId;
     }
@@ -204,9 +201,13 @@ export class TopicSchedules {
     const plan = this.get(id);
     if (!plan.enabled) throw new ServiceError(409, '专题日报未启用');
     scheduledFor = new Date(scheduledFor ?? Date.now()).getTime();
+    const saved = plans[scope+':'+id];
+    if (saved?.legacyTrigger && scheduledFor < Date.parse(saved.activatedAt)) {
+      throw new ServiceError(409, '该定时时段早于日报计划恢复时间');
+    }
     const date = new Date(scheduledFor), day = topicScheduleDate(date);
     const key = topicScheduleRequestKey(scope,id,day);
-    const prior = this.service.store.request(key) ?? this.#previousRequest(this.all()[scope+':'+id], day);
+    const prior = this.service.store.request(key) ?? this.#previousRequest(saved, day);
     if (prior) return this.service.require(prior.task_id);
     const pending = this.#dispatching.get(key);
     if (pending) return pending;
@@ -337,7 +338,7 @@ export class TopicSchedules {
         const destination = scope + ':' + topicId;
         const current = plans[destination];
         const { record, ...previous } = plan;
-        if (current) {
+        if (current && !current.retiredByRebind) {
           // A newer enabled or explicitly disabled plan is the user's choice.
           // Retire its redundant predecessor without creating another schedule.
           try {
@@ -357,7 +358,9 @@ export class TopicSchedules {
             legacyTrigger: plan.legacyTrigger ?? { scope: plan.scope, topicId: plan.topicId },
           };
         }
-        plans[key] = { ...previous, enabled: false, nextRunAt: null };
+        // Returning to an earlier binding can reuse this slot. Only a user
+        // disabling the plan in that binding should prevent its restoration.
+        plans[key] = { ...previous, enabled: false, nextRunAt: null, retiredByRebind: true };
         service.store.saveSetting('topic-schedules', plans);
         service.store.runtimeLog('topic.schedule.rebound', { status: 'completed' });
       }
