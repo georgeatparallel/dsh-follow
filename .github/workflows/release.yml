@@ -87,6 +87,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/dsh-next-cli" @deepseek-ai/dsh@0.3.0-rc.1 --ignore-scripts --no-audit --no-fund
           node scripts/workbench-model-host-acceptance.mjs
           node scripts/native-host-acceptance.mjs --feishu-extra-context
+          node scripts/native-host-acceptance.mjs --wechat-extra-context
       - uses: actions/upload-artifact@v4
         if: always()
         with:
