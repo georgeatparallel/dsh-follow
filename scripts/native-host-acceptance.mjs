@@ -38,7 +38,8 @@ const hostCommand = cli ? process.execPath : process.env.DSH_COMMAND ?? 'dsh';
 const hostArgs = cli ? ['--expose-internals', cli] : [];
 // An explicit CLI entry avoids wrappers that replace the disposable DSH_HOME.
 if (installDirectory && (!cli || packageIndex < 0)) throw new Error('--install-directory requires DSH_CLI_PATH and --package-root');
-const dir = mkdtempSync(resolve(tmpdir(), 'native-host-')), profile = resolve(dir, 'profiles/native-test');
+const dir = realpathSync.native(mkdtempSync(resolve(tmpdir(), 'native-host-')));
+const profile = resolve(dir, 'profiles/native-test');
 mkdirSync(resolve(profile, 'node_modules'), { recursive: true });
 const profileFile = resolve(profile, 'package.json');
 const bundles = ['@deepseek-ai/dsh-base', '@deepseek-ai/dsh-web-app'];
@@ -344,7 +345,7 @@ async function verifyWeChatWorkspace(launchURL, workbenchURL) {
   const workspace = await config();
   const wechatIds = async () => (await config()).sessionIds.filter(id => id.startsWith('session-wechat-'));
   assert.equal(workspace.title, 'dsh-follow');
-  assert.equal(realpathSync(workspace.path), realpathSync(resolve(dir, 'workbench/sessions/workspace')));
+  assert.equal(realpathSync.native(workspace.path), realpathSync.native(resolve(dir, 'workbench/sessions/workspace')));
   assert.deepEqual(workspace.sessionIds, []);
   writeFileSync(resolve(workspace.path, 'AGENTS.md'), privateInstructionFixture);
   await bind();
