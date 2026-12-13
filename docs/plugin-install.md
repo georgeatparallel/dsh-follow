@@ -4,7 +4,7 @@
 
 ## 用户安装
 
-新版本发布并同步索引后，在 DSH「插件 → 发现」中选择「资讯追踪平台」安装，再按提示启用。以后在「插件 → 已安装 → 资讯追踪平台」详情页更新。网页端的下载、安装和执行均在 DSH 服务端发生。
+从 GitHub Release 获取正式版本，在 DSH「插件 → 添加插件」安装，再按提示启用。网页端的下载、安装和执行均在 DSH 服务端发生。
 
 如需固定 Git 版本，从对应的 [GitHub Release](https://github.com/zaki-zeyi/dsh-follow/releases) 下载 `update-manifest.json` 读取 `installCommit`，在「添加插件」填写 `https://github.com/zaki-zeyi/dsh-follow.git#<安装提交>`。
 
@@ -27,7 +27,7 @@ dsh plugin --profile <profile> add <tgz绝对路径>
 
 ## 从 DSH 插件页面安装与更新
 
-DSH 通过[「发现」索引](../dsh-plugin-index.json)获取发布的固定 Git 安装提交。在「插件 → 已安装 → 资讯追踪平台」检查并确认更新。更新前请让在途调研与保存先完成。旧 npm 或旧 Git 包名用户可按[迁移指引](official-git-update.md#从旧安装迁移)保留数据。工作台设置显示当前运行版本。
+GitHub Release 的更新清单提供固定 Git 安装提交，也可用同版本 ZIP 安装。[「发现」索引](../dsh-plugin-index.json)保留历史 Git 安装记录。更新前请让在途调研与保存先完成。旧 npm 或旧 Git 包名用户可按[迁移指引](official-git-update.md#从旧安装迁移)保留数据。工作台设置显示当前运行版本。
 
 从 0.13.25 起，同一预构建 Git 安装包和 ZIP 解压目录可在 Linux 的 DSH 网页版启用行研工作台；调研使用宿主原生会话，不需要安装或编译插件的旧版 PTY。Windows/macOS 的原生终端依赖保留。正式包仍不内置 Linux 的旧版交互终端；旧终端任务可查看已有记录，但需要原 PTY 的继续执行、重试或上传不受支持。如果仍依赖这些旧任务，请保留已可用的 Linux 自行构建版本。
 
@@ -51,7 +51,6 @@ DSH 通过[「发现」索引](../dsh-plugin-index.json)获取发布的固定 Gi
 4. 把安装目录写成 release 分支的发布提交：父提交同时指向上一发布提交和产出该产物的源码提交，内容为源码目录叠加验证产物，使用普通 push 保留历史，不强制覆盖。
 5. 冷缓存安装显式带 #release 的公开 GitHub 链接，断言安装版本等于源码版本并运行安装包验收。
 6. 创建与源码提交绑定的版本标签和 GitHub Release，上传版本包、校验文件及来源清单。
-7. 从不可变 GitHub Release 验证更新清单和安装标签，并生成 `dsh-git-index` 工件。通过仅修改 `dsh-plugin-index.json` 的 PR 同步索引，再重跑检查。索引单独合入时沿用正式版本号。
 
 GitHub Release 验收失败时，修复后重跑失败作业。安装标签已发布而后续作业失败时，可重跑验证过的同一产物；源码有改动时，经 PR 使用新的补丁版本重新发布。仓库默认分支为 `main`，固定提交安装入口使用发布分支的预构建提交。
 
