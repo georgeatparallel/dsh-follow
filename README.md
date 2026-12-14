@@ -12,7 +12,7 @@
 - 在 DSH「插件 → 添加插件」输入 `dsh-follow` 安装。npm 安装的版本可在「插件 → 已安装 → 资讯追踪平台」详情页更新。
 - 也可从 [GitHub Releases](https://github.com/zaki-zeyi/dsh-follow/releases) 下载 ZIP，或按[安装与发布说明](docs/plugin-install.md)使用固定 Git 提交。旧安装可按[迁移指引](docs/official-git-update.md#从旧安装迁移)保留数据。
 ## 功能列表
-- **[设定主题]：配置数据源、调研维度、自定义要求（如信息整理格式），配置即 Prompt，启动前可预览。**
+- **[设定主题]：配置数据源、调研维度、自定义要求（如信息整理格式），配置即 Prompt，沉淀好prompt！！。**
  <img width="380" height="360" alt="image" src="https://github.com/user-attachments/assets/0ded57e3-8ba4-45c0-89ec-65c33fb857c5" />
 
 - [飞书微信连接、资讯推送、飞书微信操控平台](docs/feishu-auth-recovery.md)：绑定飞书微信，机器人信息推送，飞书微信操控工作台。
