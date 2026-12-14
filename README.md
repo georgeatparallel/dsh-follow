@@ -11,6 +11,14 @@
 
 - 在 DSH「插件 → 添加插件」输入 `dsh-follow` 安装。npm 安装的版本可在「插件 → 已安装 → 资讯追踪平台」详情页更新。
 - 也可从 [GitHub Releases](https://github.com/zaki-zeyi/dsh-follow/releases) 下载 ZIP，或按[安装与发布说明](docs/plugin-install.md)使用固定 Git 提交。旧安装可按[迁移指引](docs/official-git-update.md#从旧安装迁移)保留数据。
+
+## 问题反馈和交流
+| QQ 群 | 客服微信 |
+| --- | --- |
+| <img src="docs/qq-group.jpg" width="220" alt="资讯追踪平台交流 QQ 群二维码"> | <img src="docs/wechat-support.jpg" width="220" alt="资讯追踪平台客服微信 DSH buddy 二维码"> |
+
+加入 QQ 群聊或客服微信，反馈问题，交流建议和使用心得。
+
 ## 功能列表
 - **[设定主题]：配置数据源、调研维度、自定义要求（如信息整理格式），配置即 Prompt，沉淀好prompt！！。**
  <img width="380" height="360" alt="image" src="https://github.com/user-attachments/assets/0ded57e3-8ba4-45c0-89ec-65c33fb857c5" />
@@ -36,23 +44,15 @@
 
 
 
-## 最新版本 · v0.13.133
+## 最新版本 · v0.13.134
 
-- 新增匿名使用统计与关键错误摘要，离线时在本地排队补发。[完整发布说明](docs/release-0.13.133.md)
+- 使用引导新增步骤箭头，QQ 群和客服微信二维码移至安装说明下方。[完整发布说明](docs/release-0.13.134.md)
 
 ## 使用统计与诊断
 
 原生插件首次成功加载后直连 PostHog Cloud EU。每个本地 DSH 数据目录生成一个随机配置 ID，记录首次加载、北京时间每天首次主动操作和首次成功归档。错误摘要使用独立随机事件 ID，仅包含固定错误码、阶段、插件版本和操作系统。统计不会发送报告正文、提示词、聊天内容、原始异常或本地路径。网络接收方可以看到连接 IP。
 
 在启动 DSH 前设置环境变量 `DSH_FOLLOW_TELEMETRY=0` 或 `DO_NOT_TRACK=1` 可停用采集及补发。已排队的事件保存在本地 SQLite 中，重新启用后继续补发。
-
-## 问题反馈和交流
-| QQ 群 | 客服微信 |
-| --- | --- |
-| <img src="docs/qq-group.jpg" width="220" alt="资讯追踪平台交流 QQ 群二维码"> | <img src="docs/wechat-support.jpg" width="220" alt="资讯追踪平台客服微信 DSH buddy 二维码"> |
-
-加入 QQ 群聊或客服微信，反馈问题，交流建议和使用心得。
-
 
 ## 项目 PRD 链接
 
