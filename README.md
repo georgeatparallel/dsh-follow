@@ -15,7 +15,11 @@
 - **[设定主题]：配置数据源、调研维度、自定义要求（如信息整理格式），配置即 Prompt，启动前可预览。**
  <img width="380" height="360" alt="image" src="https://github.com/user-attachments/assets/0ded57e3-8ba4-45c0-89ec-65c33fb857c5" />
 
-- [飞书连接和资讯推送](docs/feishu-auth-recovery.md)：绑定飞书，机器人信息推送。
+- [飞书微信连接、资讯推送、飞书微信操控平台](docs/feishu-auth-recovery.md)：绑定飞书微信，机器人信息推送，飞书微信操控工作台。
+- <img width="370" height="350" alt="image" src="https://github.com/user-attachments/assets/bd5eef77-3337-4001-a0c5-bfe366019bf9" />
+
+- <img width="300" height="370" alt="image" src="https://github.com/user-attachments/assets/c89e3254-a584-4fed-a4a3-af04fdebd973" />
+
 - [主题追踪](docs/workbench-features.md#专题追踪与日报汇总)：【指定主题】生成【主题日报】，聚合【主题总报】（长期持续沉淀主题信息），推送飞书。
 - [主题日报汇总](docs/workbench-features.md#专题追踪与日报汇总)：汇总所有关注的主题日报形成【日报汇总】，推送飞书。
 - [公司追踪与全量信息库](docs/workbench-features.md#公司追踪飞书绑定与友商分析)：指定公司开启【指定维度、信源】的调研，形成【全量公司信息库】。
