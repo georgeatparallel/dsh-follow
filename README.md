@@ -1,14 +1,14 @@
 # 你关注的，才是重要的！
 
-# 基于Agent的全网资讯追踪平台 
-**一句话设定主题，每日追踪全网动态。微信飞书自动推送，结构化聚合情报库（主题库、公司库）。长期沉淀调研产物，长期沉淀标准好prompt！！**
+# 基于AI Agent的全网资讯追踪平台 
+**一句话设定主题，每日追踪全网动态。微信飞书操控Agent和推送日报，结构化聚合情报库（主题库、公司库）。长期沉淀调研产物，长期沉淀标准好prompt！！**
 
 **【如：追踪股票公司信息，最新AI模型发布、找工作岗位发布、行业资讯、热门游戏短剧动漫发布、最新AI技术、热词搜索趋势等。一切皆可自定义】**
 <img width="2550" height="1352" alt="image" src="https://github.com/user-attachments/assets/70c6fcc9-2b88-4879-9329-46b37d04cbd5" />
 **【关键词：每日全网关注追踪｜最新资讯｜新闻动态｜飞书微信推送｜沉淀聚合总库｜录音转录聚合总库】**
 
 ## 安装和更新
-
+- 先下载安装打开 DeepSeek harness（https://www.deepseek.com/harness）
 - 在 DSH「插件 → 添加插件」输入 `dsh-follow` 安装。npm 安装的版本可在「插件 → 已安装 → 资讯追踪平台」详情页更新。
 - 也可从 [GitHub Releases](https://github.com/zaki-zeyi/dsh-follow/releases) 下载 ZIP，或按[安装与发布说明](docs/plugin-install.md)使用固定 Git 提交。旧安装可按[迁移指引](docs/official-git-update.md#从旧安装迁移)保留数据。
 
