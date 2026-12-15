@@ -12,6 +12,7 @@
 - 先下载安装打开 DeepSeek harness： https://www.deepseek.com/harness
 - npm安装（推荐）：在 DSH（DeepSeek harness）「插件 → 添加插件」输入 `dsh-follow` 安装。
 - 安装包安装：也可从 [GitHub Releases](https://github.com/zaki-zeyi/dsh-follow/releases) 下载 ZIP，或按[安装与发布说明](docs/plugin-install.md)使用固定 Git 提交。旧安装可按[迁移指引](docs/official-git-update.md#从旧安装迁移)保留数据。
+
 更新：
 - 安装npm 安装的版本可在「插件 → 已安装 → 资讯追踪平台」详情页更新。
 
