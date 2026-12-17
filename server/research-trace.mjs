@@ -23,7 +23,9 @@ function recordSearch(trace,message) {
   const status=prefix.match(/^(?:[a-z0-9 ._-]{1,50} API error \(HTTP |HTTP )(\d{3})\b/i)?.[1];
   if (message.isError===true || Number(status)>=400) {
     trace[kind+"Failed"]++;
-    const reason=modelCategory({status,message:prefix});
+    // DSH wraps provider errors in tool text without a separate HTTP status.
+    const reason=prefix.startsWith(`Error: Parallel ${kind} rate limit reached (429).`)
+      ? 'RATE_LIMIT' : modelCategory({status,message:prefix});
     trace[kind+'Reason']=searchReasons.has(reason) ? reason : 'OTHER';
   } else if (message.isError===false) trace[kind+'Succeeded']++;
   return true;

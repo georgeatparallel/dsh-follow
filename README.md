@@ -41,6 +41,7 @@
 - [公司追踪日报和周报](docs/workbench-features.md#日报与周报fr-02)：每日追踪【指定公司】信息，增量聚合到【全量公司信息库】，推送飞书微信。
 <img width="380" height="360" alt="image" src="https://github.com/user-attachments/assets/f1b58156-da7e-493a-9445-4711f141c7c1" />
 
+- 日报遇到联网搜索失败或缺少来源时，参见[定时调研的联网搜索](docs/workbench-features.md#定时调研的联网搜索)。
 - [友商分析](docs/workbench-features.md#公司追踪飞书绑定与友商分析)：【指定维度】比较【公司档案】多家公司，形成【分析报告】。
 - [其他资料导入](docs/workbench-features.md#其他资料fr-04)：解析【本地录音、文本等文件或网络资料】，形成逐字稿、会议纪要，并聚合到【全量公司信息库】。
 - **[调研过程使用dsh会话，有补充要求可以续聊]**
@@ -49,9 +50,9 @@
 
 
 
-## 最新版本 · v0.13.171
+## 最新版本 · v0.13.172
 
-- npm 和 DSH 插件详情保留本版更新说明，往期记录可在 GitHub README 中查看。[完整发布说明](docs/release-0.13.171.md)
+- 补充定时调研的联网搜索配置和排查步骤，说明如何在 DSH 中按需选择搜索服务。[完整发布说明](docs/release-0.13.172.md)
 
 ## 项目 PRD 链接
 
@@ -61,6 +62,10 @@
 
 <details>
 <summary>查看历史版本更新</summary>
+
+### v0.13.171
+
+- npm 和 DSH 插件详情保留本版更新说明，往期记录可在 GitHub README 中查看。[完整发布说明](docs/release-0.13.171.md)
 
 ### v0.13.170
 

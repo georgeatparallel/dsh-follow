@@ -472,6 +472,26 @@ test('部分日报只关联本轮搜索结果，区分额度不足、未知结�
   assert.equal(meta.researchTrace.searchCalls,undefined);
 });
 
+test('原生网页工具的 Parallel 限流分类为 RATE_LIMIT，只记录固定类别', async ()=>{
+  const {observeResearch,researchFields}=await import('../server/research-trace.mjs');
+  const meta={};
+  const simulate=(name,callId,isError,text)=>{
+    observeResearch(meta,{type:'tool/call',data:{name,callId,arguments:'private-query'}});
+    observeResearch(meta,{type:'tool/result',data:{message:{toolCallId:callId,isError,content:[{type:'text',text}]}}});
+  };
+  const limited='Error: Parallel search rate limit reached (429). Retry after 37 seconds.';
+  simulate('web_search','private-success',false,limited);
+  simulate('web_search','private-search',true,limited);
+  simulate('web_fetch','private-fetch',true,'Error: Parallel fetch rate limit reached (429). Try again later.');
+  const fields=researchFields(meta);
+  assert.equal(fields.search_succeeded,1);
+  assert.equal(fields.search_failed,1);
+  assert.equal(fields.search_last_error,'RATE_LIMIT');
+  assert.equal(fields.post_failure_fetch_failures,1);
+  assert.equal(fields.post_failure_fetch_last_error,'RATE_LIMIT');
+  assert.doesNotMatch(JSON.stringify([meta,fields]),/private|Parallel|Retry after/);
+});
+
 test('绑定按授权流程只统计一次终态，区分授权过期和取消，不采集账号或二维码', async t=>{
   const {store,start,advance}=setup(t);
   const q=start();

@@ -8,6 +8,18 @@
 
 侧栏底部的「联系我们」直达「设置 → 版本信息 → 问题反馈与交流」，显示 QQ 群和客服微信二维码。窄屏下入口为双气泡图标。
 
+## 定时调研的联网搜索
+
+公司日报和主题日报在计划触发后各自启动 DSH 原生调研会话。用到 `web_search` 时，调研使用该宿主配置的搜索服务。微信或飞书能回复、计划已触发，都不能单独证明日报已找到来源。
+
+如果当前搜索服务缺少密钥，可在兼容宿主上选用免密钥搜索，例如 [Parallel 插件](https://github.com/parallel-web/parallel-npm-packages/tree/main/packages/dsh-web-search)。Parallel 0.1.0 支持 DSH 0.3.0-rc.2 和 0.3.0-rc.3，要求 Node.js `^24.22.3 || >=26.13.1`。
+
+1. 安装前，确认该 DSH 配置（包括已有日报计划）可以将检索词发给 Parallel。搜索和网页获取处于自动选择时，安装插件可能影响宿主的选择。追踪内部主题的配置请继续使用获准的服务。
+2. 在该配置的「插件 → 添加插件」安装 `@parallel-web/dsh-web-search`。在聊天中运行 `/parallel-setup status` 查看选择，运行 `/parallel-setup search` 选择 Parallel 搜索。若只想更换搜索服务，保持网页获取服务为明确选定的原服务。
+3. 先在同一 DSH 配置中用公开问题测试 `web_search`，例如请查找 SQLite 官方发布记录并给出原始链接。下一期日报生成后，打开报告对应的原生调研会话，核对搜索结果和报告引用。
+
+未连接 Parallel 账号且未配置 `PARALLEL_API_KEY` 时，可以在免费额度内搜索。收到 429 时按提示等待再试；OAuth 或 API 密钥可能产生费用。卸载插件前，先恢复先前选择并保存。详见 [Parallel 使用说明](https://github.com/parallel-web/parallel-npm-packages/blob/main/packages/dsh-web-search/docs/start.zh.md)和[检索故障排查](diagnostics.md#排查定时调研缺少搜索来源)。
+
 ## 公司追踪、飞书绑定与友商分析
 
 - 提供 17 家内置可选公司和 5 个默认维度；新建公司追踪时不预选公司，信源默认「全网」。可按需选择其他信源；新增或移除公司、维度和信源均会持久保存；移除不改历史任务、定时配置或飞书文档。「全网」被移除时，新任务需选择其他信源。
